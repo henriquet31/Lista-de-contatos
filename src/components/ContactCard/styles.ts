@@ -11,6 +11,12 @@ export const Card = styled.div`
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 `
 
 export const Info = styled.div`
@@ -26,6 +32,14 @@ export const Name = styled.h2`
 export const Actions = styled.div`
     display: flex;
     gap: 12px;
+
+    @media (max-width: 768px) {
+        width: 100%;
+
+        button {
+        flex: 1;
+        }
+    }
 `
 
 export const EditButton = styled.button`
