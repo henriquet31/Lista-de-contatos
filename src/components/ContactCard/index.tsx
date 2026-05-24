@@ -8,14 +8,20 @@ import {
     Card,
     Info,
     Name,
-    DeleteButton
+    DeleteButton,
+    EditButton,
+    Actions
 } from './styles'
 
 interface Props {
     contact: Contact
+    setSelectedContact: (contact: Contact) => void
 }
 
-function ContactCard({ contact }: Props) {
+function ContactCard({
+    contact,
+    setSelectedContact
+}: Props) {
     const dispatch = useDispatch()
 
     return (
@@ -26,13 +32,21 @@ function ContactCard({ contact }: Props) {
             <span>{contact.phone}</span>
         </Info>
 
-        <DeleteButton
+        <Actions>
+            <EditButton
+            onClick={() => setSelectedContact(contact)}
+            >
+            Editar
+            </EditButton>
+
+            <DeleteButton
             onClick={() =>
-            dispatch(removeContact(contact.id))
+                dispatch(removeContact(contact.id))
             }
-        >
+            >
             Excluir
-        </DeleteButton>
+            </DeleteButton>
+        </Actions>
         </Card>
     )
 }

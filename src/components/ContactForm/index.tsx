@@ -1,7 +1,12 @@
-import { useState } from 'react'
+/* eslint-disable react-hooks/set-state-in-effect */
+import { useEffect, useState } from 'react'
 
 import { useDispatch } from 'react-redux'
-import { addContact } from '../../store/reducers/contacts'
+
+import {
+    addContact,
+    editContact
+} from '../../store/reducers/contacts'
 
 import { v4 as uuid } from 'uuid'
 
@@ -11,24 +16,55 @@ import {
     Input,
     Button
 } from './styles'
+import type { Contact } from '../../models/Contact'
 
-function ContactForm() {
+interface Props {
+    selectedContact: Contact | null
+    clearSelectedContact: () => void
+}
+
+function ContactForm({
+    selectedContact,
+    clearSelectedContact
+}: Props) {
     const dispatch = useDispatch()
 
+    const [id, setId] = useState('')
     const [name, setName] = useState('')
     const [email, setEmail] = useState('')
     const [phone, setPhone] = useState('')
 
+    useEffect(() => {
+    if (!selectedContact) return
+
+    setId(() => selectedContact.id)
+    setName(() => selectedContact.name)
+    setEmail(() => selectedContact.email)
+    setPhone(() => selectedContact.phone)
+}, [selectedContact])
+
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault()
 
-    dispatch(addContact({
-        id: uuid(),
-        name,
-        email,
-        phone
-    }))
+        if (selectedContact) {
+        dispatch(editContact({
+            id,
+            name,
+            email,
+            phone
+        }))
 
+        clearSelectedContact()
+        } else {
+        dispatch(addContact({
+            id: uuid(),
+            name,
+            email,
+            phone
+        }))
+        }
+
+    setId('')
     setName('')
     setEmail('')
     setPhone('')
@@ -42,27 +78,29 @@ function ContactForm() {
             placeholder="Nome completo"
             value={name}
             onChange={(e) => setName(e.target.value)}
-        />
+            />
 
-        <Input
+            <Input
             type="email"
             placeholder="E-mail"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-        />
+            />
 
-        <Input
+            <Input
             type="text"
             placeholder="Telefone"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-        />
+            />
         </InputGroup>
 
         <Button type="submit">
-            Adicionar contato
+            {selectedContact
+            ? 'Salvar edição'
+            : 'Adicionar contato'}
         </Button>
-    </Form>
+        </Form>
     )
 }
 

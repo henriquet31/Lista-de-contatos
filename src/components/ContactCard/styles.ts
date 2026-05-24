@@ -23,6 +23,20 @@ export const Name = styled.h2`
     font-size: 22px;
 `
 
+export const Actions = styled.div`
+    display: flex;
+    gap: 12px;
+`
+
+export const EditButton = styled.button`
+    background: #3b82f6;
+
+    color: white;
+
+    padding: 12px 18px;
+    border-radius: 10px;
+`
+
 export const DeleteButton = styled.button`
     background: #ef4444;
 
